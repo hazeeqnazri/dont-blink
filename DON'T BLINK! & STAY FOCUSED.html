@@ -1,0 +1,2357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>DON'T BLINK! – REFLEX KING 👑</title>
+  <meta name="description" content="Think fast. React faster. Compete globally in DON'T BLINK! – REFLEX KING by HA DIGITAL.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #05050b;
+      --bg-panel: rgba(15, 18, 34, 0.82);
+      --neon-green: #00ff88;
+      --neon-gold: #ffd700;
+      --neon-red: #ff2e63;
+      --neon-cyan: #00e5ff;
+      --neon-purple: #b829ff;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    .font-display {
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    /* Animated Futuristic Grid Background */
+    .cyber-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(184, 41, 255, 0.16), transparent 45%),
+        radial-gradient(circle at 80% 10%, rgba(0, 229, 255, 0.14), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(0, 255, 136, 0.12), transparent 50%),
+        #05050b;
+    }
+
+    .cyber-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(0, 229, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: radial-gradient(ellipse at center, black 40%, transparent 90%);
+      pointer-events: none;
+    }
+
+    /* Glass Panel */
+    .glass-panel {
+      background: var(--bg-panel);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Neon Text Glows */
+    .glow-green { text-shadow: 0 0 12px rgba(0,255,136,0.8), 0 0 28px rgba(0,255,136,0.45); }
+    .glow-gold { text-shadow: 0 0 12px rgba(255,215,0,0.8), 0 0 28px rgba(255,215,0,0.45); }
+    .glow-cyan { text-shadow: 0 0 12px rgba(0,229,255,0.8), 0 0 28px rgba(0,229,255,0.45); }
+    .glow-purple { text-shadow: 0 0 12px rgba(184,41,255,0.8), 0 0 28px rgba(184,41,255,0.45); }
+
+    /* Arcade Buttons */
+    .btn-arcade {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.14s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      cursor: pointer;
+    }
+    .btn-arcade:active {
+      transform: scale(0.96);
+    }
+    .btn-play {
+      background: linear-gradient(135deg, #00ff88 0%, #00d4ff 100%);
+      color: #03130b;
+      box-shadow: 0 0 28px rgba(0, 255, 136, 0.45), inset 0 1px 0 rgba(255,255,255,0.6);
+    }
+    .btn-play:hover {
+      box-shadow: 0 0 38px rgba(0, 255, 136, 0.7), inset 0 1px 0 rgba(255,255,255,0.8);
+      filter: brightness(1.06);
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(0, 229, 255, 0.5);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #ffd700 0%, #ff9900 100%);
+      color: #1f1400;
+      box-shadow: 0 0 24px rgba(255, 215, 0, 0.4);
+    }
+    .btn-purple {
+      background: linear-gradient(135deg, #b829ff 0%, #6d28d9 100%);
+      color: #ffffff;
+      box-shadow: 0 0 24px rgba(184, 41, 255, 0.4);
+    }
+
+    /* Screens */
+    .screen {
+      display: none;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      animation: fadeInUp 0.35s ease;
+    }
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.88); opacity: 0.85; }
+      50% { transform: scale(1.08); opacity: 0.4; }
+      100% { transform: scale(0.88); opacity: 0.85; }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes screenShake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-8px, 6px); }
+      40% { transform: translate(8px, -6px); }
+      60% { transform: translate(-6px, -4px); }
+      80% { transform: translate(6px, 4px); }
+    }
+
+    .shake {
+      animation: screenShake 0.35s ease;
+    }
+
+    .pulse-ring {
+      animation: pulseRing 2.2s infinite ease-in-out;
+    }
+
+    .float-slow {
+      animation: floatSlow 3.5s infinite ease-in-out;
+    }
+
+    /* Play Arena */
+    #game-arena {
+      position: relative;
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 280px;
+      height: clamp(320px, calc(100dvh - 185px), 760px);
+      overflow: hidden;
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at center, rgba(0, 229, 255, 0.06) 0%, rgba(5, 5, 11, 0.92) 75%);
+      border: 2px solid rgba(0, 229, 255, 0.28);
+      box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(0, 229, 255, 0.12);
+      touch-action: manipulation;
+    }
+
+    #game-arena.freeze-active {
+      border-color: rgba(0, 229, 255, 0.9);
+      box-shadow: inset 0 0 80px rgba(0, 229, 255, 0.3), 0 0 40px rgba(0, 229, 255, 0.45);
+    }
+
+    #game-arena.multiplier-active {
+      border-color: rgba(184, 41, 255, 0.9);
+      box-shadow: inset 0 0 80px rgba(184, 41, 255, 0.25), 0 0 40px rgba(184, 41, 255, 0.45);
+    }
+
+    /* Target Objects */
+    .target-obj {
+      position: absolute;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transform: scale(0);
+      animation: targetPopIn 0.16s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+      touch-action: manipulation;
+      z-index: 10;
+    }
+
+    @keyframes targetPopIn {
+      0% { transform: scale(0); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .target-green {
+      background: radial-gradient(circle at 35% 35%, #a7ffcf 0%, #00ff88 45%, #00994d 100%);
+      box-shadow: 0 0 24px rgba(0, 255, 136, 0.8), inset 0 0 10px rgba(255, 255, 255, 0.7);
+      border: 3px solid #e6fff3;
+    }
+    .target-gold {
+      background: radial-gradient(circle at 35% 35%, #fff5a8 0%, #ffd700 50%, #cc7a00 100%);
+      box-shadow: 0 0 32px rgba(255, 215, 0, 0.95), inset 0 0 12px rgba(255, 255, 255, 0.9);
+      border: 3px solid #fffbe0;
+    }
+    .target-red {
+      background: radial-gradient(circle at 35% 35%, #ff8da6 0%, #ff2e63 50%, #990026 100%);
+      box-shadow: 0 0 28px rgba(255, 46, 99, 0.9), inset 0 0 10px rgba(255, 255, 255, 0.5);
+      border: 3px solid #ffd6e0;
+    }
+    .target-blue {
+      background: radial-gradient(circle at 35% 35%, #bdf5ff 0%, #00e5ff 50%, #0077b6 100%);
+      box-shadow: 0 0 28px rgba(0, 229, 255, 0.9), inset 0 0 10px rgba(255, 255, 255, 0.8);
+      border: 3px solid #e0fbff;
+    }
+    .target-purple {
+      background: radial-gradient(circle at 35% 35%, #f0b3ff 0%, #b829ff 50%, #5b0099 100%);
+      box-shadow: 0 0 28px rgba(184, 41, 255, 0.95), inset 0 0 10px rgba(255, 255, 255, 0.8);
+      border: 3px solid #f7e6ff;
+    }
+
+    /* Shrink ring indicator around target */
+    .target-life-ring {
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.65);
+      pointer-events: none;
+    }
+
+    /* Floating score popup */
+    .score-popup {
+      position: absolute;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      pointer-events: none;
+      z-index: 25;
+      animation: popupFloat 0.75s ease-out forwards;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.85);
+    }
+
+    @keyframes popupFloat {
+      0% { transform: translate(-50%, 0) scale(0.8); opacity: 1; }
+      100% { transform: translate(-50%, -64px) scale(1.25); opacity: 0; }
+    }
+
+    /* Combo Banner */
+    #combo-feedback {
+      position: absolute;
+      top: 18%;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 30;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    /* Particles */
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0a0c18; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+
+    /* Reduced Motion */
+    .reduced-motion * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+
+    /* Splash Canvas */
+    #splash-canvas, #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    #confetti-canvas { z-index: 60; }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-400 selection:text-black">
+  <div class="cyber-bg"></div>
+  <div class="cyber-grid"></div>
+  <canvas id="splash-canvas"></canvas>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] hidden px-5 py-3 rounded-2xl glass-panel border border-cyan-400/50 text-sm font-semibold text-white shadow-2xl"></div>
+
+  <!-- ========================================================= -->
+  <!-- SCREEN 1: SPLASH SCREEN                                   -->
+  <!-- ========================================================= -->
+  <section id="screen-splash" class="screen active items-center justify-center p-6 text-center relative z-10">
+    <div class="max-w-lg w-full flex flex-col items-center">
+      <!-- Animated Eye / Target SVG Logo -->
+      <div class="relative w-36 h-36 mb-6 flex items-center justify-center float-slow">
+        <div class="absolute inset-0 rounded-full border-2 border-cyan-400/60 pulse-ring"></div>
+        <div class="absolute inset-3 rounded-full border-2 border-purple-500/70 pulse-ring" style="animation-delay: 0.4s;"></div>
+        <svg viewBox="0 0 120 120" class="w-28 h-28 drop-shadow-[0_0_25px_rgba(0,229,255,0.75)]">
+          <defs>
+            <linearGradient id="eyeGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#00ff88"/>
+              <stop offset="50%" stop-color="#00e5ff"/>
+              <stop offset="100%" stop-color="#b829ff"/>
+            </linearGradient>
+          </defs>
+          <path d="M12 60 C28 28, 92 28, 108 60 C92 92, 28 92, 12 60 Z" fill="#090c1a" stroke="url(#eyeGrad)" stroke-width="4.5"/>
+          <circle cx="60" cy="60" r="18" fill="none" stroke="#00ff88" stroke-width="4"/>
+          <circle cx="60" cy="60" r="9" fill="#00e5ff"/>
+          <circle cx="64" cy="56" r="3" fill="#ffffff"/>
+          <line x1="60" y1="14" x2="60" y2="28" stroke="#ffd700" stroke-width="3" stroke-linecap="round"/>
+          <line x1="60" y1="92" x2="60" y2="106" stroke="#ffd700" stroke-width="3" stroke-linecap="round"/>
+          <line x1="6" y1="60" x2="18" y2="60" stroke="#00ff88" stroke-width="3" stroke-linecap="round"/>
+          <line x1="102" y1="60" x2="114" y2="60" stroke="#00ff88" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <p class="font-display text-xs tracking-[0.35em] text-cyan-300 uppercase mb-2">⚡ Welcome to the Arena ⚡</p>
+      <h1 class="font-display text-5xl sm:text-6xl font-black tracking-tight text-white glow-cyan leading-none mb-2">
+        DON'T <span class="text-[#00ff88] glow-green">BLINK!</span>
+      </h1>
+      <div class="font-display text-xl sm:text-2xl font-extrabold text-[#ffd700] glow-gold tracking-widest mb-4">
+        REFLEX KING 👑
+      </div>
+
+      <!-- Reigning Champion Showcase -->
+      <div id="splash-king-card" class="mb-6 w-full max-w-xs mx-auto px-5 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500/20 via-yellow-400/25 to-amber-500/20 border border-amber-400/60 shadow-[0_0_28px_rgba(255,215,0,0.28)]">
+        <div class="text-[10px] font-display font-bold tracking-[0.28em] text-amber-200 uppercase mb-1">
+          ⚡ Current Champion (INSANE) ⚡
+        </div>
+        <div id="splash-king-name" class="font-display text-xl sm:text-2xl font-black text-white glow-gold truncate">
+          LOADING...
+        </div>
+        <div id="splash-king-score" class="text-xs font-display font-bold text-[#00ff88] mt-1 tracking-wider">
+          WHO CAN BEAT THIS?
+        </div>
+      </div>
+
+      <p class="text-sm sm:text-base font-semibold tracking-[0.22em] text-slate-300 uppercase mb-8">
+        Think Fast. React Faster.
+      </p>
+
+      <button id="btn-splash-start" class="btn-arcade btn-play font-display text-lg font-black px-10 py-4 rounded-2xl w-full max-w-xs tracking-wider uppercase mb-6">
+        Enter Game
+      </button>
+
+      <div class="text-xs tracking-[0.25em] text-slate-400 font-semibold uppercase">
+        DEVELOPED BY <span class="text-cyan-300">HA DIGITAL</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SCREEN 2: NICKNAME ENTRY                                  -->
+  <!-- ========================================================= -->
+  <section id="screen-nickname" class="screen items-center justify-center p-5 relative z-10">
+    <div class="glass-panel rounded-3xl p-7 sm:p-9 max-w-md w-full text-center border border-cyan-400/25">
+      <div class="text-4xl mb-3">👑</div>
+      <h2 class="font-display text-2xl sm:text-3xl font-black text-white glow-cyan mb-2">
+        WHAT SHOULD WE CALL YOU?
+      </h2>
+      <p class="text-slate-400 text-sm mb-6">
+        Enter a unique nickname & password. New players are auto-registered!
+      </p>
+
+      <input
+        id="nickname-input"
+        type="text"
+        maxlength="16"
+        placeholder="Nickname (e.g. Reflex_Ace)"
+        autocomplete="username"
+        class="w-full px-5 py-4 rounded-2xl bg-slate-950/80 border-2 border-slate-700 focus:border-cyan-400 focus:outline-none text-center font-display text-lg font-bold text-white tracking-wider mb-3 transition"
+      />
+      <input
+        id="password-input"
+        type="password"
+        maxlength="32"
+        placeholder="Password (min. 4 chars)"
+        autocomplete="current-password"
+        class="w-full px-5 py-4 rounded-2xl bg-slate-950/80 border-2 border-slate-700 focus:border-cyan-400 focus:outline-none text-center font-display text-base font-bold text-white tracking-wider mb-3 transition"
+      />
+      <p id="nickname-error" class="text-rose-400 text-xs font-semibold min-h-[20px] mb-3"></p>
+
+      <button id="btn-save-nickname" class="btn-arcade btn-play font-display text-base font-black px-8 py-4 rounded-2xl w-full tracking-wider uppercase mb-4">
+        LET'S PLAY!
+      </button>
+
+      <p class="text-[11px] text-slate-400 leading-relaxed">
+        Nickname must be unique (3–16 chars: letters, numbers & underscores). Returning? Enter the same nickname & password to load your account.
+      </p>
+      <p id="nickname-change-note" class="hidden mt-3 text-[11px] text-amber-300 bg-amber-500/10 border border-amber-400/30 rounded-xl p-3">
+        Note: Changing your nickname creates a new leaderboard identity. Previous scores remain under your old nickname.
+      </p>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SCREEN 3: MAIN MENU                                       -->
+  <!-- ========================================================= -->
+  <section id="screen-menu" class="screen items-center p-4 sm:p-6 relative z-10">
+    <div class="w-full max-w-2xl flex flex-col gap-5 py-2">
+      <!-- Top Brand Header -->
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <h1 class="font-display text-2xl sm:text-3xl font-black text-white leading-none">
+            DON'T <span class="text-[#00ff88]">BLINK!</span>
+          </h1>
+          <div class="font-display text-xs font-bold text-[#ffd700] tracking-widest mt-1">
+            REFLEX KING 👑
+          </div>
+        </div>
+        <button id="btn-quick-settings" class="btn-arcade btn-secondary w-11 h-11 rounded-2xl flex items-center justify-center text-lg" title="Settings">
+          ⚙️
+        </button>
+      </div>
+
+      <!-- Welcome Card & Stats -->
+      <div class="glass-panel rounded-3xl p-5 sm:p-6 border border-cyan-400/20">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <p class="text-xs text-cyan-300 font-semibold uppercase tracking-widest">Welcome back</p>
+            <h2 id="menu-player-name" class="font-display text-xl sm:text-2xl font-black text-white">PLAYER</h2>
+          </div>
+          <div class="px-3.5 py-1.5 rounded-full bg-purple-500/20 border border-purple-400/40 text-xs font-display font-bold text-purple-200">
+            RANK: <span id="menu-global-rank">--</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-slate-950/60 rounded-2xl p-3 border border-white/5 text-center">
+            <div class="text-[11px] text-slate-400 uppercase font-semibold">Personal Best</div>
+            <div id="menu-pb" class="font-display text-xl font-black text-[#00ff88] mt-1">0</div>
+          </div>
+          <div class="bg-slate-950/60 rounded-2xl p-3 border border-white/5 text-center">
+            <div class="text-[11px] text-slate-400 uppercase font-semibold">Games Played</div>
+            <div id="menu-games" class="font-display text-xl font-black text-white mt-1">0</div>
+          </div>
+          <div class="bg-slate-950/60 rounded-2xl p-3 border border-white/5 text-center">
+            <div class="text-[11px] text-slate-400 uppercase font-semibold">Best Combo</div>
+            <div id="menu-best-combo" class="font-display text-xl font-black text-[#ffd700] mt-1">0</div>
+          </div>
+          <div class="bg-slate-950/60 rounded-2xl p-3 border border-white/5 text-center">
+            <div class="text-[11px] text-slate-400 uppercase font-semibold">Targets Hit</div>
+            <div id="menu-targets-hit" class="font-display text-xl font-black text-cyan-300 mt-1">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Difficulty Selector -->
+      <div class="glass-panel rounded-2xl p-4">
+        <div class="text-xs font-display font-bold text-slate-300 uppercase tracking-widest mb-3 text-center">
+          Select Difficulty
+        </div>
+        <div class="grid grid-cols-3 gap-2.5" id="difficulty-selector">
+          <button data-diff="EASY" class="diff-btn btn-arcade py-2.5 rounded-xl font-display text-xs sm:text-sm font-bold border border-white/10 bg-slate-900/70 text-slate-300">
+            EASY
+          </button>
+          <button data-diff="NORMAL" class="diff-btn btn-arcade py-2.5 rounded-xl font-display text-xs sm:text-sm font-bold border border-cyan-400 bg-cyan-500/20 text-cyan-200">
+            NORMAL
+          </button>
+          <button data-diff="INSANE" class="diff-btn btn-arcade py-2.5 rounded-xl font-display text-xs sm:text-sm font-bold border border-white/10 bg-slate-900/70 text-slate-300">
+            INSANE
+          </button>
+        </div>
+      </div>
+
+      <!-- Primary PLAY NOW CTA -->
+      <button id="btn-play-now" class="btn-arcade btn-play font-display text-2xl font-black py-5 rounded-3xl w-full tracking-widest uppercase shadow-2xl">
+        ⚡ PLAY NOW
+      </button>
+
+      <!-- Secondary Menu Buttons -->
+      <div class="grid grid-cols-2 gap-3">
+        <button id="btn-open-leaderboard" class="btn-arcade btn-gold font-display text-xs sm:text-sm font-black py-4 rounded-2xl flex items-center justify-center gap-2 uppercase tracking-wider">
+          🏆 Global Leaderboard
+        </button>
+        <button id="btn-open-records" class="btn-arcade btn-purple font-display text-xs sm:text-sm font-black py-4 rounded-2xl flex items-center justify-center gap-2 uppercase tracking-wider">
+          📊 My Records
+        </button>
+        <button id="btn-open-howto" class="btn-arcade btn-secondary font-display text-xs sm:text-sm font-bold py-4 rounded-2xl flex items-center justify-center gap-2 uppercase tracking-wider">
+          📖 How To Play
+        </button>
+        <button id="btn-open-settings" class="btn-arcade btn-secondary font-display text-xs sm:text-sm font-bold py-4 rounded-2xl flex items-center justify-center gap-2 uppercase tracking-wider">
+          ⚙️ Settings
+        </button>
+      </div>
+
+      <!-- Footer -->
+      <footer class="text-center text-[11px] text-slate-500 pt-2 pb-4">
+        © 2026 DON'T BLINK! All Rights Reserved. Developed by <span class="text-cyan-400 font-semibold">HA DIGITAL</span>.
+      </footer>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SCREEN 4: GAMEPLAY                                        -->
+  <!-- ========================================================= -->
+  <section id="screen-game" class="screen items-center px-3 pt-2 pb-16 sm:p-5 sm:pb-12 relative z-10">
+    <div class="w-full max-w-4xl flex flex-col gap-2 sm:gap-3 flex-1 min-h-0">
+      <!-- Top HUD -->
+      <div class="glass-panel rounded-2xl px-3 sm:px-4 py-2 sm:py-3 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex flex-col">
+          <span class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Score</span>
+          <span id="hud-score" class="font-display text-xl sm:text-3xl font-black text-[#00ff88] leading-none">0</span>
+        </div>
+
+        <div class="flex flex-col items-center">
+          <span class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Time</span>
+          <span id="hud-timer" class="font-display text-xl sm:text-3xl font-black text-white leading-none">60</span>
+        </div>
+
+        <div class="flex flex-col items-end">
+          <span class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Lives</span>
+          <div id="hud-lives" class="text-lg sm:text-xl leading-none tracking-tight">❤️❤️❤️</div>
+        </div>
+      </div>
+
+      <!-- Status Pills Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 px-1 shrink-0">
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <span id="hud-combo-badge" class="px-2.5 sm:px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 font-display text-[10px] sm:text-xs font-bold">
+            COMBO: <span id="hud-combo">0</span> (1x)
+          </span>
+          <span id="hud-power-badge" class="hidden px-2.5 sm:px-3 py-1 rounded-full bg-purple-500/25 border border-purple-400 text-purple-200 font-display text-[10px] sm:text-xs font-bold">
+            2X BOOST
+          </span>
+          <span id="hud-freeze-badge" class="hidden px-2.5 sm:px-3 py-1 rounded-full bg-cyan-500/25 border border-cyan-400 text-cyan-200 font-display text-[10px] sm:text-xs font-bold">
+            ❄️ FROZEN
+          </span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="hud-diff" class="text-[10px] sm:text-[11px] font-display font-bold text-slate-400 uppercase">NORMAL</span>
+          <button id="btn-quit-game" class="px-2.5 sm:px-3 py-1 rounded-xl bg-white/5 hover:bg-rose-500/20 border border-white/10 text-[10px] sm:text-xs font-bold text-slate-300">
+            QUIT
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Bomb Color Rule Banner -->
+      <div id="hud-bomb-rule" class="glass-panel rounded-2xl px-3 sm:px-4 py-1.5 sm:py-2 border border-rose-500/40 flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 text-[11px] sm:text-xs shrink-0">
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <span id="hud-level-badge" class="px-2 sm:px-2.5 py-0.5 rounded-lg bg-cyan-500/20 border border-cyan-400/40 font-display font-black text-cyan-200">LVL 1</span>
+          <span class="font-display font-bold text-rose-300 tracking-wider uppercase">💣 DO NOT TAP:</span>
+        </div>
+        <div id="hud-bomb-colors" class="flex flex-wrap items-center gap-1.5 sm:gap-2"></div>
+      </div>
+
+      <!-- Play Arena -->
+      <div id="game-arena">
+        <div id="combo-feedback"></div>
+        <!-- Countdown Overlay -->
+        <div id="countdown-overlay" class="hidden absolute inset-0 z-40 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center">
+          <div id="countdown-number" class="font-display text-8xl font-black text-[#00ff88] glow-green">3</div>
+        </div>
+        <!-- Level Shift Warning Overlay -->
+        <div id="level-alert-overlay" class="hidden absolute inset-0 z-40 bg-slate-950/88 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center">
+          <div id="level-alert-title" class="font-display text-3xl sm:text-4xl font-black text-[#ffd700] glow-gold mb-2">LEVEL 2!</div>
+          <p class="font-display text-sm sm:text-base font-bold text-rose-400 tracking-widest uppercase mb-4">⚠️ STAY FOCUSED! NEW BOMB COLOR ⚠️</p>
+          <div id="level-alert-colors" class="flex flex-wrap items-center justify-center gap-3"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SCREEN 5: RESULTS SCREEN                                  -->
+  <!-- ========================================================= -->
+  <section id="screen-results" class="screen items-center p-4 sm:p-6 relative z-10">
+    <div class="w-full max-w-xl glass-panel rounded-3xl p-6 sm:p-8 text-center border border-cyan-400/25 my-auto">
+      <div id="result-pb-banner" class="hidden mb-3 inline-block px-4 py-1.5 rounded-full bg-amber-500/20 border border-amber-400 text-amber-300 font-display text-xs font-black tracking-widest">
+        NEW PERSONAL BEST! 👑
+      </div>
+
+      <p class="font-display text-xs text-cyan-300 uppercase tracking-[0.25em] mb-1">Match Complete</p>
+      <div id="result-title" class="font-display text-2xl sm:text-3xl font-black text-[#ffd700] glow-gold mb-2">
+        REFLEX MASTER
+      </div>
+
+      <div class="font-display text-6xl sm:text-7xl font-black text-[#00ff88] glow-green leading-none my-3" id="result-score">
+        0
+      </div>
+
+      <p id="result-encourage" class="text-sm font-semibold text-slate-300 mb-5">
+        ONE MORE ROUND?
+      </p>
+
+      <!-- Submission Status -->
+      <div id="submit-status-box" class="mb-5 px-4 py-2.5 rounded-2xl bg-slate-950/70 border border-white/10 text-xs font-semibold text-slate-300 flex items-center justify-center gap-2">
+        <span id="submit-status-text">Saving score...</span>
+        <button id="btn-retry-submit" class="hidden px-3 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400 text-cyan-200 font-bold hover:bg-cyan-500/30">
+          Retry
+        </button>
+      </div>
+
+      <!-- Result Stats Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mb-6 text-left">
+        <div class="bg-slate-950/60 p-3 rounded-2xl border border-white/5">
+          <div class="text-[10px] text-slate-400 uppercase font-bold">Accuracy</div>
+          <div id="res-accuracy" class="font-display text-lg font-black text-white">0%</div>
+        </div>
+        <div class="bg-slate-950/60 p-3 rounded-2xl border border-white/5">
+          <div class="text-[10px] text-slate-400 uppercase font-bold">Best Combo</div>
+          <div id="res-combo" class="font-display text-lg font-black text-[#ffd700]">0</div>
+        </div>
+        <div class="bg-slate-950/60 p-3 rounded-2xl border border-white/5">
+          <div class="text-[10px] text-slate-400 uppercase font-bold">Targets Hit</div>
+          <div id="res-hits" class="font-display text-lg font-black text-[#00ff88]">0</div>
+        </div>
+        <div class="bg-slate-950/60 p-3 rounded-2xl border border-white/5">
+          <div class="text-[10px] text-slate-400 uppercase font-bold">Golden Hit</div>
+          <div id="res-golden" class="font-display text-lg font-black text-amber-300">0</div>
+        </div>
+        <div class="bg-slate-950/60 p-3 rounded-2xl border border-white/5">
+          <div class="text-[10px] text-slate-400 uppercase font-bold">Avg Reaction</div>
+          <div id="res-reaction" class="font-display text-lg font-black text-cyan-300">0ms</div>
+        </div>
+        <div class="bg-slate-950/60 p-3 rounded-2xl border border-white/5">
+          <div class="text-[10px] text-slate-400 uppercase font-bold">Global Rank</div>
+          <div id="res-rank" class="font-display text-lg font-black text-purple-300">--</div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+        <button id="btn-play-again" class="btn-arcade btn-play font-display text-base font-black py-4 rounded-2xl uppercase tracking-wider">
+          🔄 Play Again
+        </button>
+        <button id="btn-share-score" class="btn-arcade btn-purple font-display text-base font-black py-4 rounded-2xl uppercase tracking-wider">
+          📤 Share My Score
+        </button>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <button id="btn-res-leaderboard" class="btn-arcade btn-gold font-display text-xs font-black py-3.5 rounded-2xl uppercase tracking-wider">
+          🏆 Leaderboard
+        </button>
+        <button id="btn-res-menu" class="btn-arcade btn-secondary font-display text-xs font-bold py-3.5 rounded-2xl uppercase tracking-wider">
+          🏠 Main Menu
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SCREEN 6: GLOBAL LEADERBOARD                              -->
+  <!-- ========================================================= -->
+  <section id="screen-leaderboard" class="screen items-center p-4 sm:p-6 relative z-10">
+    <div class="w-full max-w-4xl flex flex-col gap-4">
+      <div class="flex items-center justify-between gap-3">
+        <button id="btn-lb-back" class="btn-arcade btn-secondary px-4 py-2.5 rounded-xl font-display text-xs font-bold">
+          ← BACK
+        </button>
+        <div class="text-right">
+          <h2 class="font-display text-xl sm:text-2xl font-black text-[#ffd700] glow-gold">GLOBAL LEADERBOARD</h2>
+          <p id="lb-total-subtitle" class="text-xs text-slate-400">All-time best scores across all players</p>
+        </div>
+      </div>
+
+      <!-- Your Global Rank Callout -->
+      <div id="lb-my-rank-banner" class="hidden glass-panel rounded-2xl px-4 py-3 border border-cyan-400/40 flex items-center justify-between">
+        <span class="text-xs sm:text-sm font-semibold text-cyan-200">
+          YOUR GLOBAL RANK: <strong id="lb-my-rank-text" class="font-display text-white ml-1">#--</strong>
+        </span>
+        <span id="lb-my-score-text" class="font-display text-sm font-black text-[#00ff88]">0 PTS</span>
+      </div>
+
+      <!-- Difficulty Filter Tabs -->
+      <div id="lb-diff-tabs" class="grid grid-cols-4 gap-2">
+        <button data-lb-diff="ALL" class="lb-diff-tab btn-arcade py-2.5 rounded-xl font-display text-xs font-bold border border-cyan-400 bg-cyan-500/20 text-cyan-200">ALL</button>
+        <button data-lb-diff="EASY" class="lb-diff-tab btn-arcade py-2.5 rounded-xl font-display text-xs font-bold border border-white/10 bg-slate-900/70 text-slate-300">EASY</button>
+        <button data-lb-diff="NORMAL" class="lb-diff-tab btn-arcade py-2.5 rounded-xl font-display text-xs font-bold border border-white/10 bg-slate-900/70 text-slate-300">NORMAL</button>
+        <button data-lb-diff="INSANE" class="lb-diff-tab btn-arcade py-2.5 rounded-xl font-display text-xs font-bold border border-white/10 bg-slate-900/70 text-slate-300">INSANE</button>
+      </div>
+
+      <!-- Search & Controls -->
+      <div class="glass-panel rounded-2xl p-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+        <div class="relative flex-1">
+          <input
+            id="lb-search-input"
+            type="text"
+            placeholder="Search player nickname..."
+            class="w-full pl-4 pr-20 py-3 rounded-xl bg-slate-950/80 border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm text-white"
+          />
+          <button id="btn-lb-clear-search" class="hidden absolute right-2 top-1/2 -translate-y-1/2 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold text-slate-200">
+            Clear
+          </button>
+        </div>
+        <div class="flex items-center gap-2">
+          <label for="lb-page-size" class="text-xs text-slate-400 font-semibold whitespace-nowrap">Show:</label>
+          <select id="lb-page-size" class="bg-slate-950/80 border border-slate-700 rounded-xl px-3 py-3 text-xs font-bold text-white focus:outline-none focus:border-cyan-400">
+            <option value="25" selected>25 / page</option>
+            <option value="50">50 / page</option>
+            <option value="100">100 / page</option>
+          </select>
+          <button id="btn-lb-refresh" class="btn-arcade btn-secondary px-3.5 py-3 rounded-xl text-xs font-bold" title="Refresh">
+            🔄
+          </button>
+        </div>
+      </div>
+
+      <!-- Top 3 Podium -->
+      <div id="lb-podium" class="hidden grid grid-cols-3 gap-2 sm:gap-4 items-end pt-4 pb-2">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Leaderboard List -->
+      <div class="glass-panel rounded-3xl overflow-hidden border border-white/10">
+        <div id="lb-loading" class="p-10 text-center text-sm text-cyan-300 font-semibold">
+          Loading global rankings...
+        </div>
+        <div id="lb-error" class="hidden p-10 text-center text-sm text-rose-400 font-semibold"></div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-950/70 text-[11px] font-display uppercase tracking-wider text-slate-400 border-b border-white/10">
+                <th class="py-3.5 px-3 sm:px-5">Rank</th>
+                <th class="py-3.5 px-3 sm:px-5">Player</th>
+                <th class="py-3.5 px-3 sm:px-5 text-right">Best Score</th>
+                <th class="py-3.5 px-3 sm:px-5 hidden sm:table-cell">Difficulty</th>
+                <th class="py-3.5 px-3 sm:px-5 hidden md:table-cell text-right">Date</th>
+              </tr>
+            </thead>
+            <tbody id="lb-tbody" class="divide-y divide-white/5 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pagination Controls -->
+      <div id="lb-pagination" class="glass-panel rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div id="lb-range-text" class="text-xs text-slate-400 font-semibold">Showing 0–0 of 0 players</div>
+        <div class="flex flex-wrap items-center justify-center gap-1.5">
+          <button id="btn-pg-first" class="btn-arcade btn-secondary px-3 py-2 rounded-lg text-xs font-bold">« First</button>
+          <button id="btn-pg-prev" class="btn-arcade btn-secondary px-3 py-2 rounded-lg text-xs font-bold">‹ Prev</button>
+          <span id="lb-page-indicator" class="px-3 py-2 text-xs font-display font-bold text-cyan-300">1 / 1</span>
+          <button id="btn-pg-next" class="btn-arcade btn-secondary px-3 py-2 rounded-lg text-xs font-bold">Next ›</button>
+          <button id="btn-pg-last" class="btn-arcade btn-secondary px-3 py-2 rounded-lg text-xs font-bold">Last »</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SCREEN 7: MY RECORDS & ACHIEVEMENTS                       -->
+  <!-- ========================================================= -->
+  <section id="screen-records" class="screen items-center p-4 sm:p-6 relative z-10">
+    <div class="w-full max-w-3xl flex flex-col gap-5">
+      <div class="flex items-center justify-between">
+        <button id="btn-rec-back" class="btn-arcade btn-secondary px-4 py-2.5 rounded-xl font-display text-xs font-bold">← BACK</button>
+        <h2 class="font-display text-xl sm:text-2xl font-black text-purple-300 glow-purple">MY RECORDS</h2>
+      </div>
+
+      <div class="glass-panel rounded-3xl p-5 grid grid-cols-2 sm:grid-cols-3 gap-3">
+        <div class="bg-slate-950/60 p-4 rounded-2xl border border-white/5 text-center">
+          <div class="text-[11px] text-slate-400 uppercase font-bold">Personal Best</div>
+          <div id="rec-pb" class="font-display text-2xl font-black text-[#00ff88] mt-1">0</div>
+        </div>
+        <div class="bg-slate-950/60 p-4 rounded-2xl border border-white/5 text-center">
+          <div class="text-[11px] text-slate-400 uppercase font-bold">Total Games</div>
+          <div id="rec-games" class="font-display text-2xl font-black text-white mt-1">0</div>
+        </div>
+        <div class="bg-slate-950/60 p-4 rounded-2xl border border-white/5 text-center">
+          <div class="text-[11px] text-slate-400 uppercase font-bold">Global Rank</div>
+          <div id="rec-rank" class="font-display text-2xl font-black text-cyan-300 mt-1">--</div>
+        </div>
+        <div class="bg-slate-950/60 p-4 rounded-2xl border border-white/5 text-center">
+          <div class="text-[11px] text-slate-400 uppercase font-bold">Best Combo</div>
+          <div id="rec-combo" class="font-display text-2xl font-black text-[#ffd700] mt-1">0</div>
+        </div>
+        <div class="bg-slate-950/60 p-4 rounded-2xl border border-white/5 text-center">
+          <div class="text-[11px] text-slate-400 uppercase font-bold">Total XP</div>
+          <div id="rec-xp" class="font-display text-2xl font-black text-purple-300 mt-1">0</div>
+        </div>
+        <div class="bg-slate-950/60 p-4 rounded-2xl border border-white/5 text-center">
+          <div class="text-[11px] text-slate-400 uppercase font-bold">Total Hits</div>
+          <div id="rec-hits" class="font-display text-2xl font-black text-white mt-1">0</div>
+        </div>
+      </div>
+
+      <!-- Achievements -->
+      <div class="glass-panel rounded-3xl p-5">
+        <h3 class="font-display text-sm font-black text-[#ffd700] uppercase tracking-widest mb-4">🏅 Achievements</h3>
+        <div id="achievements-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SCREEN 8: HOW TO PLAY                                     -->
+  <!-- ========================================================= -->
+  <section id="screen-howto" class="screen items-center p-4 sm:p-6 relative z-10">
+    <div class="w-full max-w-2xl flex flex-col gap-5">
+      <div class="flex items-center justify-between">
+        <button id="btn-howto-back" class="btn-arcade btn-secondary px-4 py-2.5 rounded-xl font-display text-xs font-bold">← BACK</button>
+        <h2 class="font-display text-xl sm:text-2xl font-black text-cyan-300 glow-cyan">HOW TO PLAY</h2>
+      </div>
+
+      <div class="glass-panel rounded-3xl p-6 space-y-4">
+        <p class="text-sm text-slate-300 leading-relaxed">
+          You have <strong class="text-white">60 seconds</strong> and <strong class="text-rose-400">3 lives</strong>. Tap positive targets fast to build combos and climb the global leaderboard!
+        </p>
+
+        <div class="space-y-3">
+          <div class="flex items-center gap-4 p-3 rounded-2xl bg-slate-950/60 border border-emerald-400/20">
+            <div class="w-11 h-11 rounded-full target-green shrink-0"></div>
+            <div>
+              <div class="font-display text-sm font-bold text-[#00ff88]">GREEN TARGET (+10)</div>
+              <div class="text-xs text-slate-400">Tap immediately to score and keep your combo alive.</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 p-3 rounded-2xl bg-slate-950/60 border border-amber-400/20">
+            <div class="w-11 h-11 rounded-full target-gold shrink-0 flex items-center justify-center text-lg">★</div>
+            <div>
+              <div class="font-display text-sm font-bold text-[#ffd700]">GOLDEN TARGET (+30)</div>
+              <div class="text-xs text-slate-400">Rare high-value target! Tap fast before it vanishes.</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 p-3 rounded-2xl bg-slate-950/60 border border-rose-400/20">
+            <div class="w-11 h-11 rounded-full target-red shrink-0 flex items-center justify-center text-lg">💣</div>
+            <div>
+              <div class="font-display text-sm font-bold text-[#ff2e63]">RED BOMB (AVOID!)</div>
+              <div class="text-xs text-slate-400">DO NOT TAP. Costs 1 life and resets your combo.</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 p-3 rounded-2xl bg-slate-950/60 border border-cyan-400/20">
+            <div class="w-11 h-11 rounded-full target-blue shrink-0 flex items-center justify-center text-lg">❄️</div>
+            <div>
+              <div class="font-display text-sm font-bold text-cyan-300">BLUE FREEZE (+5)</div>
+              <div class="text-xs text-slate-400">Freezes the countdown clock for 3 seconds.</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 p-3 rounded-2xl bg-slate-950/60 border border-purple-400/20">
+            <div class="w-11 h-11 rounded-full target-purple shrink-0 flex items-center justify-center text-xs font-display font-black">2X</div>
+            <div>
+              <div class="font-display text-sm font-bold text-purple-300">PURPLE MULTIPLIER</div>
+              <div class="text-xs text-slate-400">Activates 2X score multiplier for 5 seconds!</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-950/70 border border-white/10 text-xs text-slate-300">
+          <div class="font-display font-bold text-[#ffd700] mb-1">COMBO MULTIPLIERS</div>
+          3 hits: <strong>1.2X</strong> • 5 hits: <strong>1.5X</strong> • 10 hits: <strong>2X</strong> • 15 hits: <strong>3X</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SCREEN 9: SETTINGS                                        -->
+  <!-- ========================================================= -->
+  <section id="screen-settings" class="screen items-center p-4 sm:p-6 relative z-10">
+    <div class="w-full max-w-xl flex flex-col gap-5">
+      <div class="flex items-center justify-between">
+        <button id="btn-set-back" class="btn-arcade btn-secondary px-4 py-2.5 rounded-xl font-display text-xs font-bold">← BACK</button>
+        <h2 class="font-display text-xl sm:text-2xl font-black text-white">SETTINGS</h2>
+      </div>
+
+      <div class="glass-panel rounded-3xl p-6 space-y-5">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="font-semibold text-sm text-white">Sound Effects</div>
+            <div class="text-xs text-slate-400">Arcade Web Audio synthesis</div>
+          </div>
+          <input id="set-sound" type="checkbox" class="w-5 h-5 accent-cyan-400 cursor-pointer" checked>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs text-slate-300 mb-2">
+            <span>Volume</span>
+            <span id="set-vol-label">70%</span>
+          </div>
+          <input id="set-volume" type="range" min="0" max="100" value="70" class="w-full accent-cyan-400">
+        </div>
+
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="font-semibold text-sm text-white">Reduced Motion</div>
+            <div class="text-xs text-slate-400">Minimize screen shake & flash effects</div>
+          </div>
+          <input id="set-reduced-motion" type="checkbox" class="w-5 h-5 accent-cyan-400 cursor-pointer">
+        </div>
+
+        <hr class="border-white/10">
+
+        <button id="btn-change-nickname" class="btn-arcade btn-secondary w-full py-3.5 rounded-2xl font-display text-xs font-bold uppercase tracking-wider">
+          ✏️ Change Nickname
+        </button>
+
+        <button id="btn-reset-local" class="btn-arcade w-full py-3.5 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 font-display text-xs font-bold uppercase tracking-wider">
+          Reset Local Preferences
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: SHARE SCORE CARD GENERATOR                         -->
+  <!-- ========================================================= -->
+  <div id="share-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="glass-panel rounded-3xl p-5 sm:p-6 max-w-lg w-full border border-purple-400/40 my-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-display text-lg font-black text-white">SHARE MY SCORE</h3>
+        <button id="btn-close-share" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold">✕</button>
+      </div>
+
+      <!-- Canvas Preview (1080x1350 rendered cleanly) -->
+      <div class="rounded-2xl overflow-hidden border border-white/10 mb-4 bg-black flex justify-center">
+        <canvas id="share-canvas" width="1080" height="1350" class="w-full max-w-[300px] h-auto"></canvas>
+      </div>
+
+      <label class="block text-xs font-semibold text-slate-400 mb-1.5">Share Caption (editable):</label>
+      <textarea id="share-caption" rows="4" class="w-full rounded-xl bg-slate-950/80 border border-slate-700 p-3 text-xs text-slate-200 focus:outline-none focus:border-cyan-400 mb-4"></textarea>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <button id="btn-native-share" class="btn-arcade btn-purple py-3 rounded-xl font-display text-xs font-black uppercase">
+          Share Image
+        </button>
+        <button id="btn-download-card" class="btn-arcade btn-play py-3 rounded-xl font-display text-xs font-black uppercase">
+          Download PNG
+        </button>
+        <button id="btn-copy-caption" class="btn-arcade btn-secondary py-3 rounded-xl font-display text-xs font-bold uppercase">
+          Copy Caption
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- COMPLETE JAVASCRIPT ENGINE                                -->
+  <!-- ========================================================= -->
+  <script>
+    /**
+     * ===========================================================
+     * CONFIGURATION — PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL
+     * ===========================================================
+     */
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz7vGDm57WY3SLsbjq-QFKPw-ps3W-LKLB73UBCCH53OWD86JNXGA7f-kkFHA6drQPh/exec";
+    const GAME_DURATION = 60;
+    const STORAGE_KEY = "dont_blink_v1_state";
+
+    const DIFFICULTY_CONFIG = {
+      EASY:   { spawnMin: 820, spawnMax: 1150, lifeTime: 1900, bombChance: 0.12, goldChance: 0.10, freezeChance: 0.06, multiChance: 0.06, sizeMin: 68, sizeMax: 84 },
+      NORMAL: { spawnMin: 560, spawnMax: 860,  lifeTime: 1450, bombChance: 0.18, goldChance: 0.10, freezeChance: 0.05, multiChance: 0.06, sizeMin: 60, sizeMax: 76 },
+      INSANE: { spawnMin: 360, spawnMax: 580,  lifeTime: 1050, bombChance: 0.24, goldChance: 0.12, freezeChance: 0.05, multiChance: 0.06, sizeMin: 54, sizeMax: 68 }
+    };
+
+    const ACHIEVEMENTS = [
+      { id: "first_blink", title: "FIRST BLINK", desc: "Complete your first game", icon: "⚡", check: (s) => s.totalGames >= 1 },
+      { id: "sharp_eyes", title: "SHARP EYES", desc: "Hit 50 total targets", icon: "🎯", check: (s) => s.totalTargetsHit >= 50 },
+      { id: "combo_king", title: "COMBO KING", desc: "Achieve 15 consecutive hits", icon: "🔥", check: (s) => s.bestCombo >= 15 },
+      { id: "gold_rush", title: "GOLD RUSH", desc: "Hit 10 golden targets", icon: "⭐", check: (s) => s.totalGoldenHit >= 10 },
+      { id: "bomb_defuser", title: "BOMB DEFUSER", desc: "Avoid 20 bombs", icon: "🛡️", check: (s) => s.totalBombsAvoided >= 20 },
+      { id: "speed_demon", title: "SPEED DEMON", desc: "Score 600 points in one game", icon: "🚀", check: (s) => s.personalBest >= 600 },
+      { id: "reflex_king", title: "REFLEX KING", desc: "Score 800 points in one game", icon: "👑", check: (s) => s.personalBest >= 800 }
+    ];
+
+    /**
+     * ===========================================================
+     * LOCAL STATE (Convenience & Settings Only)
+     * ===========================================================
+     */
+    const defaultState = {
+      nickname: "",
+      difficulty: "NORMAL",
+      sound: true,
+      volume: 70,
+      reducedMotion: false,
+      personalBest: 0,
+      totalGames: 0,
+      bestCombo: 0,
+      totalTargetsHit: 0,
+      totalGoldenHit: 0,
+      totalBombsAvoided: 0,
+      totalXP: 0,
+      globalRank: null,
+      unlockedAchievements: []
+    };
+
+    let state = loadState();
+    let lastMatch = null;
+    let lastSubmitPayload = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaultState };
+        return { ...defaultState, ...JSON.parse(raw) };
+      } catch (e) {
+        return { ...defaultState };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage quota errors
+      }
+    }
+
+    /**
+     * ===========================================================
+     * WEB AUDIO SYNTHESIZER (No External Audio Assets)
+     * ===========================================================
+     */
+    const SFX = {
+      ctx: null,
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === "suspended") this.ctx.resume();
+      },
+      playTone(freq, type, duration, gainVal = 0.2, slideTo = null) {
+        if (!state.sound || !this.ctx) return;
+        const vol = (state.volume / 100) * gainVal;
+        if (vol <= 0.001) return;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+        if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, this.ctx.currentTime + duration);
+        gain.gain.setValueAtTime(vol, this.ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start();
+        osc.stop(this.ctx.currentTime + duration);
+      },
+      click() { this.playTone(520, "sine", 0.07, 0.15, 700); },
+      hit() { this.playTone(620, "triangle", 0.1, 0.25, 980); },
+      gold() {
+        this.playTone(880, "sine", 0.12, 0.25, 1320);
+        setTimeout(() => this.playTone(1320, "sine", 0.18, 0.22, 1760), 70);
+      },
+      bomb() {
+        this.playTone(160, "sawtooth", 0.35, 0.35, 42);
+      },
+      power() {
+        this.playTone(440, "square", 0.12, 0.14, 880);
+        setTimeout(() => this.playTone(660, "sine", 0.2, 0.18, 1320), 80);
+      },
+      countdown(go = false) {
+        this.playTone(go ? 980 : 490, "sine", go ? 0.28 : 0.14, 0.22);
+      },
+      victory() {
+        [523, 659, 784, 1046].forEach((f, i) => {
+          setTimeout(() => this.playTone(f, "triangle", 0.22, 0.22), i * 100);
+        });
+      }
+    };
+
+    /**
+     * ===========================================================
+     * UI HELPERS & NAVIGATION
+     * ===========================================================
+     */
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg, duration = 2600) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.add("hidden"), duration);
+    }
+
+    function showScreen(name) {
+      document.querySelectorAll(".screen").forEach((el) => el.classList.remove("active"));
+      $(`screen-${name}`).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (name === "menu") updateMenuUI();
+      if (name === "records") renderRecordsUI();
+      if (name === "leaderboard") fetchLeaderboard(1);
+    }
+
+    function sanitizeNickname(raw) {
+      return String(raw || "").trim().replace(/[^a-zA-Z0-9_]/g, "");
+    }
+
+    function validateNickname(raw) {
+      const trimmed = String(raw || "").trim();
+      if (!trimmed) return { ok: false, msg: "Please enter a nickname." };
+      if (trimmed.length < 3) return { ok: false, msg: "Minimum 3 characters required." };
+      if (trimmed.length > 16) return { ok: false, msg: "Maximum 16 characters allowed." };
+      if (!/^[a-zA-Z0-9_]+$/.test(trimmed)) return { ok: false, msg: "Letters, numbers & underscores only." };
+      return { ok: true, value: trimmed };
+    }
+
+    function getPerformanceTitle(score) {
+      if (score >= 800) return "REFLEX KING";
+      if (score >= 600) return "SPEED DEMON";
+      if (score >= 400) return "REFLEX MASTER";
+      if (score >= 200) return "QUICK THINKER";
+      return "ROOKIE";
+    }
+
+    function getComboMultiplier(combo) {
+      if (combo >= 15) return 3;
+      if (combo >= 10) return 2;
+      if (combo >= 5) return 1.5;
+      if (combo >= 3) return 1.2;
+      return 1;
+    }
+
+    function updateMenuUI() {
+      $("menu-player-name").textContent = state.nickname || "PLAYER";
+      $("menu-pb").textContent = state.personalBest.toLocaleString();
+      $("menu-games").textContent = state.totalGames.toLocaleString();
+      $("menu-best-combo").textContent = state.bestCombo.toLocaleString();
+      $("menu-targets-hit").textContent = state.totalTargetsHit.toLocaleString();
+      $("menu-global-rank").textContent = state.globalRank ? `#${state.globalRank}` : "--";
+
+      document.querySelectorAll(".diff-btn").forEach((btn) => {
+        const active = btn.dataset.diff === state.difficulty;
+        btn.className = `diff-btn btn-arcade py-2.5 rounded-xl font-display text-xs sm:text-sm font-bold border ${
+          active
+            ? "border-cyan-400 bg-cyan-500/20 text-cyan-200"
+            : "border-white/10 bg-slate-900/70 text-slate-300"
+        }`;
+      });
+
+      document.body.classList.toggle("reduced-motion", !!state.reducedMotion);
+    }
+
+    /**
+     * ===========================================================
+     * SPLASH PARTICLES & CONFETTI
+     * ===========================================================
+     */
+    (function initSplashParticles() {
+      const canvas = $("splash-canvas");
+      const ctx = canvas.getContext("2d");
+      let w, h, particles = [];
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener("resize", resize);
+      for (let i = 0; i < 42; i++) {
+        particles.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45,
+          r: Math.random() * 2 + 1,
+          c: ["#00ff88", "#00e5ff", "#b829ff", "#ffd700"][i % 4]
+        });
+      }
+      function loop() {
+        ctx.clearRect(0, 0, w, h);
+        if (!state.reducedMotion) {
+          particles.forEach((p) => {
+            p.x += p.vx; p.y += p.vy;
+            if (p.x < 0) p.x = w; if (p.x > w) p.x = 0;
+            if (p.y < 0) p.y = h; if (p.y > h) p.y = 0;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = p.c;
+            ctx.globalAlpha = 0.45;
+            ctx.fill();
+          });
+        }
+        requestAnimationFrame(loop);
+      }
+      loop();
+    })();
+
+    function launchConfetti() {
+      if (state.reducedMotion) return;
+      const canvas = $("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const pieces = Array.from({ length: 90 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 200,
+        vx: (Math.random() - 0.5) * 6,
+        vy: Math.random() * 5 + 3,
+        size: Math.random() * 8 + 4,
+        color: ["#00ff88", "#ffd700", "#00e5ff", "#b829ff", "#ff2e63"][Math.floor(Math.random() * 5)],
+        rot: Math.random() * 360
+      }));
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach((p) => {
+          p.x += p.vx; p.y += p.vy; p.rot += 6;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 130) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    /**
+     * ===========================================================
+     * CORE 60-SECOND GAME ENGINE
+     * ===========================================================
+     */
+    const game = {
+      active: false,
+      timerId: null,
+      spawnId: null,
+      freezeTimeout: null,
+      multiTimeout: null,
+      timeLeft: GAME_DURATION,
+      score: 0,
+      lives: 3,
+      combo: 0,
+      bestCombo: 0,
+      hits: 0,
+      misses: 0,
+      goldenHits: 0,
+      bombsAvoided: 0,
+      reactionTimes: [],
+      frozen: false,
+      doublePoints: false,
+      pausedForLevel: false,
+      level: 1,
+      bombColors: [],
+      randomBombMode: false,
+      sessionId: "",
+      activeTargets: new Set()
+    };
+
+    const BOMB_COLOR_POOL = [
+      { id: "red",    label: "RED",    hex: "#ff2e63" },
+      { id: "green",  label: "GREEN",  hex: "#00ff88" },
+      { id: "gold",   label: "GOLD",   hex: "#ffd700" },
+      { id: "blue",   label: "BLUE",   hex: "#00e5ff" },
+      { id: "purple", label: "PURPLE", hex: "#b829ff" }
+    ];
+
+    function pickRandomBombColors(count, excludeIds = []) {
+      const candidates = BOMB_COLOR_POOL.filter((c) => !excludeIds.includes(c.id));
+      const pool = candidates.length >= count ? [...candidates] : [...BOMB_COLOR_POOL];
+      const chosen = [];
+      while (chosen.length < count && pool.length > 0) {
+        const idx = Math.floor(Math.random() * pool.length);
+        chosen.push(pool.splice(idx, 1)[0].id);
+      }
+      return chosen;
+    }
+
+    function updateBombRuleHUD() {
+      $("hud-level-badge").textContent = `LVL ${game.level}`;
+      if (game.randomBombMode) {
+        $("hud-bomb-colors").innerHTML = `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400 font-display text-[11px] font-black text-rose-200 animate-pulse">
+          🎲 RANDOM COLOR (WATCH FOR 💣)
+        </span>`;
+        return;
+      }
+      $("hud-bomb-colors").innerHTML = game.bombColors.map((id) => {
+        const info = BOMB_COLOR_POOL.find((c) => c.id === id);
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/90 border border-white/20 font-display text-[11px] font-black text-white">
+          <span class="w-3 h-3 rounded-full inline-block" style="background:${info.hex};box-shadow:0 0 8px ${info.hex};"></span>
+          ${info.label}
+        </span>`;
+      }).join("");
+    }
+
+    function triggerLevelShift(newLevel) {
+      game.level = newLevel;
+      game.pausedForLevel = true;
+      clearTimeout(game.spawnId);
+      game.activeTargets.forEach((el) => el.remove());
+      game.activeTargets.clear();
+      $("game-arena").querySelectorAll(".target-obj").forEach((n) => n.remove());
+
+      const prev = [...game.bombColors];
+      game.randomBombMode = false;
+
+      if (newLevel === 2) {
+        game.bombColors = pickRandomBombColors(1, prev);
+      } else if (newLevel >= 3) {
+        game.randomBombMode = true;
+        game.bombColors = [];
+      }
+
+      updateBombRuleHUD();
+      SFX.power();
+
+      $("level-alert-title").textContent = `LEVEL ${newLevel}!`;
+      if (game.randomBombMode) {
+        $("level-alert-colors").innerHTML = `<div class="px-5 py-3 rounded-2xl bg-rose-500/20 border-2 border-rose-400 font-display text-sm sm:text-base font-black text-white">
+          🎲 BOMBS CAN BE ANY COLOR!<br>
+          <span class="text-xs text-rose-200">${newLevel > 3 ? "FASTER SPEED • " : ""}DON'T TAP THE 💣 ICON!</span>
+        </div>`;
+      } else {
+        $("level-alert-colors").innerHTML = game.bombColors.map((id) => {
+          const info = BOMB_COLOR_POOL.find((c) => c.id === id);
+          return `<div class="px-4 py-2 rounded-2xl bg-slate-900 border-2 font-display text-sm font-black text-white flex items-center gap-2" style="border-color:${info.hex};box-shadow:0 0 18px ${info.hex}66;">
+            <span class="w-4 h-4 rounded-full" style="background:${info.hex};"></span>
+            💣 ${info.label}
+          </div>`;
+        }).join("");
+      }
+      $("level-alert-overlay").classList.remove("hidden");
+
+      setTimeout(() => {
+        if (!game.active) return;
+        $("level-alert-overlay").classList.add("hidden");
+        game.pausedForLevel = false;
+        scheduleNextSpawn();
+      }, 2200);
+    }
+
+    function startCountdown() {
+      SFX.init();
+      showScreen("game");
+      clearArena();
+      $("hud-score").textContent = "0";
+      $("hud-timer").textContent = GAME_DURATION;
+      $("hud-lives").textContent = "❤️❤️❤️";
+      $("hud-combo").textContent = "0";
+      $("hud-diff").textContent = state.difficulty;
+      $("hud-power-badge").classList.add("hidden");
+      $("hud-freeze-badge").classList.add("hidden");
+      $("game-arena").classList.remove("freeze-active", "multiplier-active");
+
+      const overlay = $("countdown-overlay");
+      const num = $("countdown-number");
+      overlay.classList.remove("hidden");
+      let count = 3;
+      num.textContent = count;
+      SFX.countdown(false);
+
+      const iv = setInterval(() => {
+        count--;
+        if (count > 0) {
+          num.textContent = count;
+          SFX.countdown(false);
+        } else if (count === 0) {
+          num.textContent = "GO!";
+          SFX.countdown(true);
+        } else {
+          clearInterval(iv);
+          overlay.classList.add("hidden");
+          beginGame();
+        }
+      }, 750);
+    }
+
+    function beginGame() {
+      game.active = true;
+      game.timeLeft = GAME_DURATION;
+      game.score = 0;
+      game.lives = 3;
+      game.combo = 0;
+      game.bestCombo = 0;
+      game.hits = 0;
+      game.misses = 0;
+      game.goldenHits = 0;
+      game.bombsAvoided = 0;
+      game.reactionTimes = [];
+      game.frozen = false;
+      game.doublePoints = false;
+      game.pausedForLevel = false;
+      game.level = 1;
+      game.randomBombMode = false;
+      game.bombColors = pickRandomBombColors(1);
+      game.sessionId = `DB-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
+
+      $("level-alert-overlay").classList.add("hidden");
+      updateBombRuleHUD();
+      updateHUD();
+      scheduleNextSpawn();
+
+      game.timerId = setInterval(() => {
+        if (!game.active || game.pausedForLevel) return;
+        if (!game.frozen) {
+          game.timeLeft--;
+          $("hud-timer").textContent = Math.max(0, game.timeLeft);
+          const expectedLevel = Math.min(6, Math.floor((GAME_DURATION - game.timeLeft) / 10) + 1);
+          if (game.timeLeft <= 0) {
+            endGame();
+          } else if (expectedLevel > game.level) {
+            triggerLevelShift(expectedLevel);
+          }
+        }
+      }, 1000);
+    }
+
+    function clearArena() {
+      clearInterval(game.timerId);
+      clearTimeout(game.spawnId);
+      clearTimeout(game.freezeTimeout);
+      clearTimeout(game.multiTimeout);
+      game.activeTargets.forEach((el) => el.remove());
+      game.activeTargets.clear();
+      $("game-arena").querySelectorAll(".target-obj, .score-popup, .particle").forEach((n) => n.remove());
+    }
+
+    function updateHUD() {
+      $("hud-score").textContent = game.score.toLocaleString();
+      $("hud-lives").textContent = "❤️".repeat(Math.max(0, game.lives)) + "🖤".repeat(Math.max(0, 3 - game.lives));
+      const mult = getComboMultiplier(game.combo);
+      $("hud-combo-badge").innerHTML = `COMBO: <span id="hud-combo">${game.combo}</span> (${mult}x)`;
+    }
+
+    function scheduleNextSpawn() {
+      if (!game.active || game.pausedForLevel) return;
+      const cfg = DIFFICULTY_CONFIG[state.difficulty];
+      // Faster spawning with each level (Level 1 -> Level 6), timer stays realtime 1s
+      const levelSpeedFactor = Math.max(0.32, 1 - (game.level - 1) * 0.14);
+      const delay = Math.max(150, (Math.random() * (cfg.spawnMax - cfg.spawnMin) + cfg.spawnMin) * levelSpeedFactor);
+      game.spawnId = setTimeout(() => {
+        if (game.active && !game.pausedForLevel) {
+          spawnTarget();
+          scheduleNextSpawn();
+        }
+      }, delay);
+    }
+
+    function getLevelBombChance(cfg) {
+      // More bombs appear as level increases (+5% per level, capped at 45%)
+      return Math.min(0.45, cfg.bombChance + (game.level - 1) * 0.05);
+    }
+
+    function pickTargetType(cfg) {
+      // Ensure current bomb color(s) always appear with fair chance
+      if (Math.random() < getLevelBombChance(cfg)) {
+        return game.bombColors[Math.floor(Math.random() * game.bombColors.length)];
+      }
+      const safeColors = BOMB_COLOR_POOL.map((c) => c.id).filter((id) => !game.bombColors.includes(id));
+      return safeColors[Math.floor(Math.random() * safeColors.length)];
+    }
+
+    function spawnTarget() {
+      const arena = $("game-arena");
+      const rect = arena.getBoundingClientRect();
+      if (rect.width < 120 || rect.height < 120) return;
+
+      const cfg = DIFFICULTY_CONFIG[state.difficulty];
+      const levelLifeTime = Math.max(520, Math.round(cfg.lifeTime * (1 - (game.level - 1) * 0.10)));
+      const size = Math.round(Math.random() * (cfg.sizeMax - cfg.sizeMin) + cfg.sizeMin);
+      const pad = 16;
+      const bottomSafePad = 48; // Elak bom/target bertindih dengan badge Netlify di bawah skrin
+      const x = Math.random() * Math.max(10, rect.width - size - pad * 2) + pad;
+      const y = Math.random() * Math.max(10, rect.height - size - pad - bottomSafePad) + pad;
+
+      let type;
+      let isBomb;
+      if (game.randomBombMode) {
+        // Every spawned bomb can be ANY color randomly!
+        type = BOMB_COLOR_POOL[Math.floor(Math.random() * BOMB_COLOR_POOL.length)].id;
+        isBomb = Math.random() < getLevelBombChance(cfg);
+      } else {
+        type = pickTargetType(cfg);
+        isBomb = game.bombColors.includes(type);
+      }
+
+      const el = document.createElement("div");
+      el.className = `target-obj target-${type}`;
+      el.style.width = `${size}px`;
+      el.style.height = `${size}px`;
+      el.style.left = `${x}px`;
+      el.style.top = `${y}px`;
+      el.dataset.spawnedAt = performance.now();
+      el.dataset.handled = "0";
+
+      const icons = { green: "", gold: "★", red: "", blue: "❄️", purple: "2X" };
+      if (isBomb) {
+        el.innerHTML = `<span class="text-xl sm:text-2xl pointer-events-none">💣</span>`;
+      } else if (type === "purple") {
+        el.innerHTML = `<span class="font-display text-sm font-black text-white">2X</span>`;
+      } else if (icons[type]) {
+        el.innerHTML = `<span class="text-xl sm:text-2xl pointer-events-none">${icons[type]}</span>`;
+      }
+
+      const ring = document.createElement("div");
+      ring.className = "target-life-ring";
+      ring.style.transition = `transform ${levelLifeTime}ms linear, opacity ${levelLifeTime}ms linear`;
+      el.appendChild(ring);
+
+      const handleTap = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!game.active || el.dataset.handled === "1") return;
+        el.dataset.handled = "1";
+        onTargetHit(el, type, isBomb, x + size / 2, y + size / 2);
+      };
+
+      el.addEventListener("pointerdown", handleTap);
+      arena.appendChild(el);
+      game.activeTargets.add(el);
+
+      requestAnimationFrame(() => {
+        ring.style.transform = "scale(0.65)";
+        ring.style.opacity = "0.15";
+      });
+
+      setTimeout(() => {
+        if (el.dataset.handled === "1") return;
+        el.dataset.handled = "1";
+        game.activeTargets.delete(el);
+        el.remove();
+        if (!game.active) return;
+        if (isBomb) {
+          game.bombsAvoided++;
+        } else {
+          // Missed a valid target resets combo
+          game.misses++;
+          game.combo = 0;
+          updateHUD();
+        }
+      }, levelLifeTime);
+    }
+
+    function onTargetHit(el, type, isBomb, cx, cy) {
+      const rt = Math.round(performance.now() - Number(el.dataset.spawnedAt));
+      game.activeTargets.delete(el);
+      el.remove();
+
+      if (isBomb) {
+        SFX.bomb();
+        game.lives--;
+        game.combo = 0;
+        game.misses++;
+        spawnParticles(cx, cy, "#ff2e63", 16);
+        showPopup(cx, cy, "-1 LIFE 💥", "#ff2e63");
+        if (!state.reducedMotion) {
+          const arena = $("game-arena");
+          arena.classList.remove("shake");
+          void arena.offsetWidth;
+          arena.classList.add("shake");
+        }
+        updateHUD();
+        if (game.lives <= 0) endGame();
+        return;
+      }
+
+      game.hits++;
+      game.combo++;
+      if (game.combo > game.bestCombo) game.bestCombo = game.combo;
+      game.reactionTimes.push(rt);
+
+      let base = 10;
+      let color = "#00ff88";
+      if (type === "gold") {
+        base = 30;
+        color = "#ffd700";
+        game.goldenHits++;
+        SFX.gold();
+      } else if (type === "blue") {
+        base = 5;
+        color = "#00e5ff";
+        activateFreeze();
+        SFX.power();
+      } else if (type === "purple") {
+        base = 10;
+        color = "#b829ff";
+        activateMultiplier();
+        SFX.power();
+      } else {
+        SFX.hit();
+      }
+
+      const comboMult = getComboMultiplier(game.combo);
+      const powerMult = game.doublePoints ? 2 : 1;
+      const earned = Math.round(base * comboMult * powerMult);
+      game.score += earned;
+
+      spawnParticles(cx, cy, color, type === "gold" ? 16 : 10);
+      showPopup(cx, cy, `+${earned}`, color);
+      checkComboBanner(game.combo);
+      updateHUD();
+    }
+
+    function activateFreeze() {
+      game.frozen = true;
+      $("hud-freeze-badge").classList.remove("hidden");
+      $("game-arena").classList.add("freeze-active");
+      clearTimeout(game.freezeTimeout);
+      game.freezeTimeout = setTimeout(() => {
+        game.frozen = false;
+        $("hud-freeze-badge").classList.add("hidden");
+        $("game-arena").classList.remove("freeze-active");
+      }, 3000);
+    }
+
+    function activateMultiplier() {
+      game.doublePoints = true;
+      $("hud-power-badge").classList.remove("hidden");
+      $("game-arena").classList.add("multiplier-active");
+      clearTimeout(game.multiTimeout);
+      game.multiTimeout = setTimeout(() => {
+        game.doublePoints = false;
+        $("hud-power-badge").classList.add("hidden");
+        $("game-arena").classList.remove("multiplier-active");
+      }, 5000);
+    }
+
+    function checkComboBanner(combo) {
+      const msgs = { 3: "GOOD!", 5: "GREAT!", 10: "AMAZING!", 15: "UNSTOPPABLE!", 25: "LEGENDARY!" };
+      if (!msgs[combo]) return;
+      const banner = $("combo-feedback");
+      banner.textContent = msgs[combo];
+      banner.style.color = combo >= 15 ? "#ffd700" : "#00e5ff";
+      banner.style.fontSize = combo >= 15 ? "2rem" : "1.5rem";
+      banner.style.opacity = "1";
+      clearTimeout(banner._t);
+      banner._t = setTimeout(() => { banner.style.opacity = "0"; }, 850);
+    }
+
+    function showPopup(x, y, text, color) {
+      const p = document.createElement("div");
+      p.className = "score-popup text-lg sm:text-xl";
+      p.style.left = `${x}px`;
+      p.style.top = `${y}px`;
+      p.style.color = color;
+      p.textContent = text;
+      $("game-arena").appendChild(p);
+      setTimeout(() => p.remove(), 750);
+    }
+
+    function spawnParticles(x, y, color, count) {
+      if (state.reducedMotion) return;
+      const arena = $("game-arena");
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement("div");
+        dot.className = "particle";
+        const sz = Math.random() * 6 + 4;
+        dot.style.width = `${sz}px`;
+        dot.style.height = `${sz}px`;
+        dot.style.left = `${x}px`;
+        dot.style.top = `${y}px`;
+        dot.style.background = color;
+        dot.style.boxShadow = `0 0 8px ${color}`;
+        arena.appendChild(dot);
+
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+        const dist = Math.random() * 55 + 25;
+        dot.animate(
+          [
+            { transform: "translate(-50%, -50%) scale(1)", opacity: 1 },
+            { transform: `translate(${Math.cos(angle) * dist}px, ${Math.sin(angle) * dist}px) scale(0)`, opacity: 0 }
+          ],
+          { duration: 420, easing: "ease-out" }
+        ).onfinish = () => dot.remove();
+      }
+    }
+
+    function endGame() {
+      game.active = false;
+      clearArena();
+      SFX.victory();
+
+      const totalAttempts = game.hits + game.misses;
+      const accuracy = totalAttempts > 0 ? Math.round((game.hits / totalAttempts) * 100) : 0;
+      const reactionAvg = game.reactionTimes.length > 0
+        ? Math.round(game.reactionTimes.reduce((a, b) => a + b, 0) / game.reactionTimes.length)
+        : 0;
+      const xpEarned = Math.round(game.score * 0.5 + game.hits * 2);
+      const isNewPB = game.score > state.personalBest;
+
+      // Update local cached stats
+      state.totalGames++;
+      if (isNewPB) state.personalBest = game.score;
+      if (game.bestCombo > state.bestCombo) state.bestCombo = game.bestCombo;
+      state.totalTargetsHit += game.hits;
+      state.totalGoldenHit += game.goldenHits;
+      state.totalBombsAvoided += game.bombsAvoided;
+      state.totalXP += xpEarned;
+
+      // Check achievements
+      ACHIEVEMENTS.forEach((a) => {
+        if (!state.unlockedAchievements.includes(a.id) && a.check(state)) {
+          state.unlockedAchievements.push(a.id);
+          showToast(`Achievement Unlocked: ${a.icon} ${a.title}!`, 3200);
+        }
+      });
+      saveState();
+
+      lastMatch = {
+        nickname: state.nickname,
+        score: game.score,
+        title: getPerformanceTitle(game.score),
+        difficulty: state.difficulty,
+        accuracy,
+        highestCombo: game.bestCombo,
+        targetsHit: game.hits,
+        goldenHits: game.goldenHits,
+        reactionAverage: reactionAvg,
+        xpEarned,
+        sessionId: game.sessionId,
+        rank: state.globalRank
+      };
+
+      // Populate Results UI
+      $("result-title").textContent = lastMatch.title;
+      $("res-accuracy").textContent = `${accuracy}%`;
+      $("res-combo").textContent = game.bestCombo;
+      $("res-hits").textContent = game.hits;
+      $("res-golden").textContent = game.goldenHits;
+      $("res-reaction").textContent = `${reactionAvg}ms`;
+      $("res-rank").textContent = state.globalRank ? `#${state.globalRank}` : "--";
+      $("result-pb-banner").classList.toggle("hidden", !isNewPB);
+
+      const phrases = [
+        "ONE MORE ROUND?",
+        "YOUR PERSONAL BEST IS WAITING!",
+        "CAN YOU BECOME THE REFLEX KING?",
+        "SO CLOSE! TRY AGAIN!"
+      ];
+      $("result-encourage").textContent = isNewPB
+        ? "UNBELIEVABLE REFLEXES! SHARE IT NOW!"
+        : phrases[Math.floor(Math.random() * phrases.length)];
+
+      showScreen("results");
+      animateScoreCounter($("result-score"), game.score);
+      if (isNewPB || game.score >= 400) launchConfetti();
+
+      // Submit to Google Sheets Backend
+      lastSubmitPayload = {
+        action: "submitScore",
+        nickname: state.nickname,
+        score: game.score,
+        gameMode: "CLASSIC_60S",
+        difficulty: state.difficulty,
+        accuracy,
+        highestCombo: game.bestCombo,
+        targetsHit: game.hits,
+        goldenTargetsHit: game.goldenHits,
+        reactionAverage: reactionAvg,
+        xpEarned,
+        sessionId: game.sessionId
+      };
+      submitScoreToBackend(lastSubmitPayload);
+    }
+
+    function animateScoreCounter(el, target) {
+      const start = performance.now();
+      const dur = 750;
+      function step(now) {
+        const p = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(eased * target).toLocaleString();
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    /**
+     * ===========================================================
+     * GOOGLE APPS SCRIPT INTEGRATION
+     * ===========================================================
+     */
+    function isBackendConfigured() {
+      return SCRIPT_URL && SCRIPT_URL.startsWith("https://script.google.com/");
+    }
+
+    function jsonpRequest(params) {
+      return new Promise((resolve, reject) => {
+        const cbName = `db_cb_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
+        const url = new URL(SCRIPT_URL);
+        Object.entries({ ...params, callback: cbName }).forEach(([k, v]) => url.searchParams.set(k, v));
+
+        const script = document.createElement("script");
+        const timeout = setTimeout(() => {
+          cleanup();
+          reject(new Error("Request timed out."));
+        }, 12000);
+
+        function cleanup() {
+          clearTimeout(timeout);
+          delete window[cbName];
+          script.remove();
+        }
+
+        window[cbName] = (data) => {
+          cleanup();
+          resolve(data);
+        };
+        script.onerror = () => {
+          cleanup();
+          reject(new Error("Network error reaching leaderboard."));
+        };
+        script.src = url.toString();
+        document.body.appendChild(script);
+      });
+    }
+
+    async function submitScoreToBackend(payload) {
+      const statusText = $("submit-status-text");
+      const retryBtn = $("btn-retry-submit");
+      retryBtn.classList.add("hidden");
+
+      if (!isBackendConfigured()) {
+        statusText.innerHTML = `<span class="text-amber-300">Demo Mode: Configure SCRIPT_URL to enable online leaderboard.</span>`;
+        return;
+      }
+
+      statusText.innerHTML = `<span class="text-cyan-300">Saving score...</span>`;
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data && data.ok) {
+          statusText.innerHTML = `<span class="text-[#00ff88]">✓ Score successfully submitted!</span>`;
+          if (data.rank) {
+            state.globalRank = data.rank;
+            if (lastMatch) lastMatch.rank = data.rank;
+            $("res-rank").textContent = `#${data.rank}`;
+            saveState();
+          }
+        } else {
+          throw new Error((data && data.error) || "Submission rejected.");
+        }
+      } catch (err) {
+        statusText.innerHTML = `<span class="text-rose-400">Unable to submit score.</span>`;
+        retryBtn.classList.remove("hidden");
+      }
+    }
+
+    /**
+     * ===========================================================
+     * GLOBAL LEADERBOARD (Paginated & Searchable)
+     * ===========================================================
+     */
+    const lbState = { page: 1, pageSize: 25, search: "", difficulty: "ALL", totalPlayers: 0, totalPages: 1 };
+    let searchDebounce = null;
+
+    async function fetchLeaderboard(page = 1) {
+      lbState.page = page;
+      lbState.pageSize = Number($("lb-page-size").value) || 25;
+      lbState.search = $("lb-search-input").value.trim();
+      $("btn-lb-clear-search").classList.toggle("hidden", !lbState.search);
+
+      $("lb-loading").classList.remove("hidden");
+      $("lb-error").classList.add("hidden");
+      $("lb-tbody").innerHTML = "";
+
+      if (!isBackendConfigured()) {
+        $("lb-loading").classList.add("hidden");
+        $("lb-error").classList.remove("hidden");
+        $("lb-error").innerHTML = `Backend not connected yet.<br><span class="text-xs text-slate-400">Paste your deployed Google Apps Script URL into <code>SCRIPT_URL</code> in <code>index.html</code>.</span>`;
+        $("lb-podium").classList.add("hidden");
+        return;
+      }
+
+      try {
+        const data = await jsonpRequest({
+          action: lbState.search ? "searchLeaderboard" : "getLeaderboard",
+          page: lbState.page,
+          pageSize: lbState.pageSize,
+          q: lbState.search,
+          difficulty: lbState.difficulty,
+          nickname: state.nickname
+        });
+        if (!data || !data.ok) throw new Error((data && data.error) || "Failed to load leaderboard.");
+        renderLeaderboard(data);
+      } catch (err) {
+        $("lb-loading").classList.add("hidden");
+        $("lb-error").classList.remove("hidden");
+        $("lb-error").textContent = err.message || "Unable to load leaderboard.";
+      }
+    }
+
+    function renderLeaderboard(data) {
+      $("lb-loading").classList.add("hidden");
+      const items = data.items || [];
+      lbState.totalPlayers = data.totalPlayers || 0;
+      lbState.totalPages = Math.max(1, Math.ceil(lbState.totalPlayers / lbState.pageSize));
+
+      $("lb-total-subtitle").textContent = `${lbState.totalPlayers.toLocaleString()} players competing globally`;
+
+      if (data.myRank) {
+        state.globalRank = data.myRank.rank;
+        saveState();
+        $("lb-my-rank-banner").classList.remove("hidden");
+        $("lb-my-rank-text").textContent = `#${data.myRank.rank}`;
+        $("lb-my-score-text").textContent = `${Number(data.myRank.score).toLocaleString()} PTS`;
+      } else {
+        $("lb-my-rank-banner").classList.add("hidden");
+      }
+
+      // Render Podium on page 1 when not searching
+      const podium = $("lb-podium");
+      if (lbState.page === 1 && !lbState.search && items.length >= 1) {
+        podium.classList.remove("hidden");
+        const order = [items[1], items[0], items[2]].filter(Boolean);
+        podium.innerHTML = order.map((p) => {
+          const isFirst = p.rank === 1;
+          const colors = {
+            1: "border-amber-400 bg-amber-500/15 text-amber-300",
+            2: "border-slate-300 bg-slate-400/10 text-slate-200",
+            3: "border-orange-500 bg-orange-500/10 text-orange-300"
+          };
+          return `
+            <div class="glass-panel rounded-2xl p-3 sm:p-4 text-center border-2 ${colors[p.rank]} ${isFirst ? "pb-6" : ""}">
+              <div class="text-xl sm:text-2xl mb-1">${isFirst ? "👑" : p.rank === 2 ? "🥈" : "🥉"}</div>
+              <div class="font-display text-xs font-black truncate text-white">${escapeHTML(p.nickname)}</div>
+              <div class="font-display text-sm sm:text-base font-black text-[#00ff88] mt-1">${Number(p.score).toLocaleString()}</div>
+              <div class="text-[10px] font-bold opacity-80 mt-0.5">#${p.rank}${isFirst ? " • REFLEX KING" : ""}</div>
+            </div>`;
+        }).join("");
+      } else {
+        podium.classList.add("hidden");
+      }
+
+      // Render Table Rows
+      const tbody = $("lb-tbody");
+      if (items.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-10 text-center text-slate-400 text-sm">No players found.</td></tr>`;
+      } else {
+        const myNorm = state.nickname.toLowerCase();
+        tbody.innerHTML = items.map((p) => {
+          const isMe = p.nickname.toLowerCase() === myNorm;
+          return `
+            <tr class="${isMe ? "bg-cyan-500/15" : "hover:bg-white/5"} transition">
+              <td class="py-3.5 px-3 sm:px-5 font-display font-black ${p.rank === 1 ? "text-[#ffd700]" : "text-slate-300"}">#${p.rank}</td>
+              <td class="py-3.5 px-3 sm:px-5 font-semibold text-white">
+                ${escapeHTML(p.nickname)} ${isMe ? `<span class="ml-1 text-[10px] px-2 py-0.5 rounded-full bg-cyan-500/30 text-cyan-200 font-display">YOU</span>` : ""}
+              </td>
+              <td class="py-3.5 px-3 sm:px-5 text-right font-display font-black text-[#00ff88]">${Number(p.score).toLocaleString()}</td>
+              <td class="py-3.5 px-3 sm:px-5 hidden sm:table-cell text-xs text-slate-400 font-bold">${escapeHTML(p.difficulty || "NORMAL")}</td>
+              <td class="py-3.5 px-3 sm:px-5 hidden md:table-cell text-right text-xs text-slate-400">${escapeHTML(p.date || "")}</td>
+            </tr>`;
+        }).join("");
+      }
+
+      // Pagination text
+      const startIdx = lbState.totalPlayers === 0 ? 0 : (lbState.page - 1) * lbState.pageSize + 1;
+      const endIdx = Math.min(lbState.page * lbState.pageSize, lbState.totalPlayers);
+      $("lb-range-text").textContent = `Showing ${startIdx.toLocaleString()}–${endIdx.toLocaleString()} of ${lbState.totalPlayers.toLocaleString()} players`;
+      $("lb-page-indicator").textContent = `${lbState.page} / ${lbState.totalPages}`;
+      $("btn-pg-first").disabled = lbState.page <= 1;
+      $("btn-pg-prev").disabled = lbState.page <= 1;
+      $("btn-pg-next").disabled = lbState.page >= lbState.totalPages;
+      $("btn-pg-last").disabled = lbState.page >= lbState.totalPages;
+    }
+
+    function escapeHTML(str) {
+      return String(str || "").replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    /**
+     * ===========================================================
+     * MY RECORDS & ACHIEVEMENTS UI
+     * ===========================================================
+     */
+    function renderRecordsUI() {
+      $("rec-pb").textContent = state.personalBest.toLocaleString();
+      $("rec-games").textContent = state.totalGames.toLocaleString();
+      $("rec-rank").textContent = state.globalRank ? `#${state.globalRank}` : "--";
+      $("rec-combo").textContent = state.bestCombo.toLocaleString();
+      $("rec-xp").textContent = state.totalXP.toLocaleString();
+      $("rec-hits").textContent = state.totalTargetsHit.toLocaleString();
+
+      $("achievements-grid").innerHTML = ACHIEVEMENTS.map((a) => {
+        const unlocked = state.unlockedAchievements.includes(a.id);
+        return `
+          <div class="p-4 rounded-2xl border ${unlocked ? "bg-amber-500/10 border-amber-400/40" : "bg-slate-950/60 border-white/5 opacity-60"} flex items-center gap-3">
+            <div class="text-2xl">${unlocked ? a.icon : "🔒"}</div>
+            <div>
+              <div class="font-display text-xs font-black ${unlocked ? "text-[#ffd700]" : "text-slate-300"}">${a.title}</div>
+              <div class="text-xs text-slate-400">${a.desc}</div>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    /**
+     * ===========================================================
+     * SHARE SCORE CARD GENERATOR (1080 × 1350 Canvas Poster)
+     * ===========================================================
+     */
+    function openShareModal() {
+      if (!lastMatch) return;
+      drawScoreCard(lastMatch);
+      const rankStr = lastMatch.rank ? `#${lastMatch.rank}` : "Unranked";
+      $("share-caption").value =
+        `⚡ I just scored ${lastMatch.score} in DON'T BLINK!\n` +
+        `My reflex level: ${lastMatch.title}\n` +
+        `My global rank: ${rankStr}\n` +
+        `Can you beat my score?\n` +
+        `Play now and challenge me!\n` +
+        `#DontBlink #ReflexKing #HADigital #ArcadeChallenge`;
+      $("share-modal").classList.remove("hidden");
+    }
+
+    function drawScoreCard(match) {
+      const canvas = $("share-canvas");
+      const ctx = canvas.getContext("2d");
+      const W = 1080, H = 1350;
+
+      // Futuristic dark gradient background
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, "#05050b");
+      bg.addColorStop(0.5, "#110a24");
+      bg.addColorStop(1, "#04141d");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Glow orbs
+      const g1 = ctx.createRadialGradient(200, 260, 20, 200, 260, 420);
+      g1.addColorStop(0, "rgba(184,41,255,0.35)");
+      g1.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
+
+      const g2 = ctx.createRadialGradient(860, 980, 20, 860, 980, 460);
+      g2.addColorStop(0, "rgba(0,255,136,0.28)");
+      g2.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+
+      // Border frame
+      ctx.strokeStyle = "rgba(0,229,255,0.5)";
+      ctx.lineWidth = 6;
+      ctx.strokeRect(42, 42, W - 84, H - 84);
+
+      // Brand header
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 76px Orbitron, sans-serif";
+      ctx.fillText("DON'T BLINK!", W / 2, 190);
+      ctx.fillStyle = "#ffd700";
+      ctx.font = "800 40px Orbitron, sans-serif";
+      ctx.fillText("REFLEX KING 👑", W / 2, 255);
+
+      // Nickname
+      ctx.fillStyle = "#00e5ff";
+      ctx.font = "700 38px Inter, sans-serif";
+      ctx.fillText(match.nickname.toUpperCase(), W / 2, 370);
+
+      // Score Label & Big Score
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "700 30px Orbitron, sans-serif";
+      ctx.fillText("MY REFLEX SCORE", W / 2, 465);
+
+      ctx.fillStyle = "#00ff88";
+      ctx.shadowColor = "rgba(0,255,136,0.75)";
+      ctx.shadowBlur = 40;
+      ctx.font = "900 185px Orbitron, sans-serif";
+      ctx.fillText(String(match.score), W / 2, 665);
+      ctx.shadowBlur = 0;
+
+      // Title Badge
+      ctx.fillStyle = "#ffd700";
+      ctx.font = "900 46px Orbitron, sans-serif";
+      ctx.fillText(match.title, W / 2, 760);
+
+      // Stats grid
+      const stats = [
+        ["ACCURACY", `${match.accuracy}%`],
+        ["BEST COMBO", String(match.highestCombo)],
+        ["DIFFICULTY", match.difficulty],
+        ["GLOBAL RANK", match.rank ? `#${match.rank}` : "UNRANKED"]
+      ];
+      stats.forEach(([label, val], i) => {
+        const col = i % 2;
+        const row = Math.floor(i / 2);
+        const cx = col === 0 ? 310 : 770;
+        const cy = 890 + row * 125;
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "700 24px Inter, sans-serif";
+        ctx.fillText(label, cx, cy);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 40px Orbitron, sans-serif";
+        ctx.fillText(val, cx, cy + 48);
+      });
+
+      // Headline & Footer
+      ctx.fillStyle = "#00e5ff";
+      ctx.font = "900 44px Orbitron, sans-serif";
+      ctx.fillText("CAN YOU BEAT MY SCORE?", W / 2, 1185);
+      ctx.fillStyle = "#64748b";
+      ctx.font = "700 24px Inter, sans-serif";
+      ctx.fillText("DEVELOPED BY HA DIGITAL", W / 2, 1255);
+    }
+
+    /**
+     * ===========================================================
+     * EVENT LISTENERS
+     * ===========================================================
+     */
+    $("btn-splash-start").addEventListener("click", () => {
+      SFX.init();
+      SFX.click();
+      if (state.nickname) showScreen("menu");
+      else showScreen("nickname");
+    });
+
+    $("btn-save-nickname").addEventListener("click", async () => {
+      SFX.init();
+      const res = validateNickname($("nickname-input").value);
+      const password = String($("password-input").value || "");
+      if (!res.ok) {
+        $("nickname-error").textContent = res.msg;
+        return;
+      }
+      if (password.length < 4) {
+        $("nickname-error").textContent = "Password must be at least 4 characters.";
+        return;
+      }
+
+      const btn = $("btn-save-nickname");
+      $("nickname-error").textContent = "";
+
+      if (isBackendConfigured()) {
+        btn.disabled = true;
+        btn.textContent = "VERIFYING...";
+        try {
+          const data = await jsonpRequest({
+            action: "authPlayer",
+            nickname: res.value,
+            password
+          });
+          if (!data || !data.ok) {
+            $("nickname-error").textContent = (data && data.error) || "Unable to verify account.";
+            return;
+          }
+          state.nickname = data.nickname || res.value;
+          if (data.stats) {
+            state.personalBest = data.stats.personalBest || 0;
+            state.totalGames = data.stats.totalGames || 0;
+            state.bestCombo = data.stats.bestCombo || 0;
+            state.totalXP = data.stats.totalXP || 0;
+          }
+          showToast(data.mode === "register" ? "Account created! Welcome!" : "Welcome back!");
+        } catch (err) {
+          $("nickname-error").textContent = "Network error. Please try again.";
+          return;
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "LET'S PLAY!";
+        }
+      } else {
+        state.nickname = res.value;
+      }
+
+      saveState();
+      SFX.click();
+      showScreen("menu");
+    });
+
+    $("nickname-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") $("password-input").focus();
+    });
+    $("password-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") $("btn-save-nickname").click();
+    });
+
+    document.querySelectorAll(".diff-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        SFX.init(); SFX.click();
+        state.difficulty = btn.dataset.diff;
+        saveState();
+        updateMenuUI();
+      });
+    });
+
+    $("btn-play-now").addEventListener("click", startCountdown);
+    $("btn-play-again").addEventListener("click", startCountdown);
+    $("btn-quit-game").addEventListener("click", () => {
+      game.active = false;
+      clearArena();
+      showScreen("menu");
+    });
+
+    $("btn-open-leaderboard").addEventListener("click", () => showScreen("leaderboard"));
+    $("btn-res-leaderboard").addEventListener("click", () => showScreen("leaderboard"));
+    $("btn-open-records").addEventListener("click", () => showScreen("records"));
+    $("btn-open-howto").addEventListener("click", () => showScreen("howto"));
+    $("btn-open-settings").addEventListener("click", () => showScreen("settings"));
+    $("btn-quick-settings").addEventListener("click", () => showScreen("settings"));
+    $("btn-res-menu").addEventListener("click", () => showScreen("menu"));
+    $("btn-lb-back").addEventListener("click", () => showScreen("menu"));
+    $("btn-rec-back").addEventListener("click", () => showScreen("menu"));
+    $("btn-howto-back").addEventListener("click", () => showScreen("menu"));
+    $("btn-set-back").addEventListener("click", () => showScreen("menu"));
+
+    $("btn-retry-submit").addEventListener("click", () => {
+      if (lastSubmitPayload) submitScoreToBackend(lastSubmitPayload);
+    });
+
+    // Leaderboard controls
+    document.querySelectorAll(".lb-diff-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        SFX.init(); SFX.click();
+        lbState.difficulty = tab.dataset.lbDiff;
+        document.querySelectorAll(".lb-diff-tab").forEach((t) => {
+          const active = t.dataset.lbDiff === lbState.difficulty;
+          t.className = `lb-diff-tab btn-arcade py-2.5 rounded-xl font-display text-xs font-bold border ${
+            active
+              ? "border-cyan-400 bg-cyan-500/20 text-cyan-200"
+              : "border-white/10 bg-slate-900/70 text-slate-300"
+          }`;
+        });
+        fetchLeaderboard(1);
+      });
+    });
+    $("lb-search-input").addEventListener("input", () => {
+      clearTimeout(searchDebounce);
+      searchDebounce = setTimeout(() => fetchLeaderboard(1), 320);
+    });
+    $("btn-lb-clear-search").addEventListener("click", () => {
+      $("lb-search-input").value = "";
+      fetchLeaderboard(1);
+    });
+    $("lb-page-size").addEventListener("change", () => fetchLeaderboard(1));
+    $("btn-lb-refresh").addEventListener("click", () => fetchLeaderboard(lbState.page));
+    $("btn-pg-first").addEventListener("click", () => fetchLeaderboard(1));
+    $("btn-pg-prev").addEventListener("click", () => fetchLeaderboard(Math.max(1, lbState.page - 1)));
+    $("btn-pg-next").addEventListener("click", () => fetchLeaderboard(Math.min(lbState.totalPages, lbState.page + 1)));
+    $("btn-pg-last").addEventListener("click", () => fetchLeaderboard(lbState.totalPages));
+
+    // Settings
+    $("set-sound").checked = state.sound;
+    $("set-volume").value = state.volume;
+    $("set-vol-label").textContent = `${state.volume}%`;
+    $("set-reduced-motion").checked = state.reducedMotion;
+
+    $("set-sound").addEventListener("change", (e) => { state.sound = e.target.checked; saveState(); });
+    $("set-volume").addEventListener("input", (e) => {
+      state.volume = Number(e.target.value);
+      $("set-vol-label").textContent = `${state.volume}%`;
+      saveState();
+    });
+    $("set-reduced-motion").addEventListener("change", (e) => {
+      state.reducedMotion = e.target.checked;
+      saveState();
+      updateMenuUI();
+    });
+    $("btn-change-nickname").addEventListener("click", () => {
+      $("nickname-input").value = state.nickname;
+      $("nickname-change-note").classList.remove("hidden");
+      showScreen("nickname");
+    });
+    $("btn-reset-local").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state = { ...defaultState };
+      showToast("Local preferences reset.");
+      showScreen("nickname");
+    });
+
+    // Share modal
+    $("btn-share-score").addEventListener("click", openShareModal);
+    $("btn-close-share").addEventListener("click", () => $("share-modal").classList.add("hidden"));
+    $("btn-download-card").addEventListener("click", () => {
+      const link = document.createElement("a");
+      link.download = `dont-blink-${lastMatch ? lastMatch.score : "score"}.png`;
+      link.href = $("share-canvas").toDataURL("image/png");
+      link.click();
+      showToast("Score card PNG downloaded!");
+    });
+    $("btn-copy-caption").addEventListener("click", () => {
+      const ta = $("share-caption");
+      ta.select();
+      document.execCommand("copy");
+      showToast("Caption copied to clipboard!");
+    });
+    $("btn-native-share").addEventListener("click", async () => {
+      const canvas = $("share-canvas");
+      canvas.toBlob(async (blob) => {
+        if (!blob) return;
+        const file = new File([blob], "dont-blink-score.png", { type: "image/png" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({ files: [file], title: "DON'T BLINK! – REFLEX KING", text: $("share-caption").value });
+          } catch (e) { /* cancelled */ }
+        } else {
+          showToast("Native file share not supported here. Use Download PNG!");
+        }
+      }, "image/png");
+    });
+
+    /**
+     * Load #1 Global Champion (INSANE mode) onto the Splash Screen
+     */
+    async function loadSplashChampion() {
+      const nameEl = $("splash-king-name");
+      const scoreEl = $("splash-king-score");
+      if (!nameEl || !scoreEl) return;
+
+      if (!isBackendConfigured()) {
+        nameEl.textContent = "UNCLAIMED";
+        scoreEl.textContent = "BE THE FIRST INSANE KING!";
+        return;
+      }
+
+      try {
+        const data = await jsonpRequest({
+          action: "getLeaderboard",
+          page: 1,
+          pageSize: 1,
+          difficulty: "INSANE"
+        });
+        if (data && data.ok && data.items && data.items.length > 0) {
+          const champ = data.items[0];
+          nameEl.textContent = `👑 ${String(champ.nickname || "KING").toUpperCase()}`;
+          scoreEl.textContent = `${Number(champ.score || 0).toLocaleString()} PTS • INSANE MODE`;
+        } else {
+          nameEl.textContent = "UNCLAIMED";
+          scoreEl.textContent = "BE THE FIRST INSANE KING!";
+        }
+      } catch (e) {
+        nameEl.textContent = "UNCLAIMED";
+        scoreEl.textContent = "CLAIM THE THRONE NOW!";
+      }
+    }
+
+    // Fetch champion immediately when splash screen opens
+    loadSplashChampion();
+  </script>
+</body>
+</html>
